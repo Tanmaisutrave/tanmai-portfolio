@@ -15,7 +15,6 @@ const projects = [
     items: [
       {
         id: 'proj-wellora',
-        brandTheme: 'wellora',
         title: 'WELLORA – Your Wellbeing. Your Journey.',
         type: 'AI-Enhanced Student Wellbeing & Counselling Platform',
         featured: true,
