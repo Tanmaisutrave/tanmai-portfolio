@@ -421,6 +421,68 @@ const projects = [
           },
         ],
       },
+      {
+        id: 'proj-docusense-ai',
+        title: 'DocuSense AI',
+        subtitle: 'Your Documents. Understood by AI.',
+        type: 'Intelligent Document Processing | Full-Stack Development',
+        featured: true,
+        featuredLabel: 'Featured Project',
+        description:
+          'An AI-powered document intelligence platform that transforms static documents into searchable, conversational and actionable knowledge through document chat, semantic search, contextual citations, AI-generated summaries and insights.',
+        sections: [
+          {
+            id: 'key-features',
+            label: 'Key Features',
+            items: [
+              'AI-Powered Document Conversations – Ask questions about uploaded PDF documents and receive contextual answers grounded in document content.',
+              'Intelligent Document Search – Retrieve relevant passages using FAISS vector-based semantic search and Gemini embeddings.',
+              'AI Summaries – Generate Brief, Detailed, and Executive summaries from uploaded documents.',
+              'Document Insights – Extract structured insights, key topics, named entities, and suggested follow-up questions.',
+              'Contextual Citations – Connect AI-generated answers and findings to verified source page citations.',
+              'Secure Authentication – Argon2 password hashing and JWT HttpOnly cookie authentication with per-user workspace isolation.',
+              'Multi-Document Intelligence – Explore and compare themes, similarities, and differences across multiple uploaded PDFs.',
+            ],
+          },
+          {
+            id: 'architecture-highlights',
+            label: 'Architecture & Highlights',
+            items: [
+              'Page-by-page PDF extraction using PyPDF with overlapping chunking and per-user FAISS IndexIDMap2 vector indexing.',
+              'Grounded Retrieval-Augmented Generation (RAG) pipeline built with Google Gemini, LangChain, and Gemini Embeddings.',
+              'MongoDB Atlas persistence for user accounts, document metadata, text chunks, and chat history.',
+              'FastAPI REST API backend with bounded retries, model failover, and automated pytest and frontend unit tests.',
+            ],
+          },
+        ],
+        techStack: [
+          'React',
+          'Vite',
+          'Tailwind CSS',
+          'Python',
+          'FastAPI',
+          'Google Gemini',
+          'RAG',
+          'FAISS',
+          'MongoDB Atlas',
+        ],
+        buttons: [
+          {
+            id: 'github',
+            label: 'GitHub Repository',
+            href: 'https://github.com/Tanmaisutrave/DocuMind-AI',
+            variant: 'primary',
+            icon: 'github',
+          },
+          {
+            id: 'live',
+            label: 'Live Demo',
+            href: '',
+            variant: 'secondary',
+            icon: 'external',
+          },
+        ],
+      },
     ],
   },
 
