@@ -70,6 +70,7 @@ export const certifications = [
     organization: 'HP LIFE',
     type: 'Professional Certification',
     completedDate: null,
+    credentialUrl: 'https://www.life-global.org/certificate/40bc2927-5bc3-4145-b09a-24aaf87efd23',
     description:
       'Successfully completed a professional course covering data science concepts, analytical methodologies, business problem-solving, and data-driven decision making.',
     skills: [
@@ -86,6 +87,7 @@ export const certifications = [
     organization: 'Microsoft',
     type: 'Applied Skills Certification',
     completedDate: null,
+    credentialUrl: 'https://learn.microsoft.com/en-gb/users/tanmaisutrave-1881/credentials/fbcaf8319c73a5d',
     description:
       'Successfully earned the Microsoft Applied Skills certification by demonstrating practical knowledge of AI-powered research agents for information gathering, report generation, prompt engineering, AI-assisted content creation, and business productivity.',
     skills: [
