@@ -111,6 +111,24 @@ export const certifications = [
       'Database Architecture',
     ],
   },
+  {
+    id: 'cert-6',
+    title: 'Building RAG Apps Using MongoDB',
+    subtitle: null,
+    organization: 'MongoDB',
+    icon: 'mongodb',
+    type: 'Professional Certification',
+    completedDate: null,
+    credentialUrl: 'https://www.credly.com/badges/35647382-7786-442d-a447-02d706ce108a',
+    description:
+      'Earned the Building RAG Apps Using MongoDB credential from MongoDB, validating knowledge of building Retrieval-Augmented Generation (RAG) applications with MongoDB, integrating vector search, optimizing retrieval workflows, and enhancing LLM-powered applications.',
+    skills: [
+      'MongoDB',
+      'Retrieval-Augmented Generation (RAG)',
+      'AI Applications',
+      'Database Management',
+    ],
+  },
 ];
 
 // Default export keeps backward compatibility if anything imports the file directly
