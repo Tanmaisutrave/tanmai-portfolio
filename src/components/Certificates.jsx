@@ -10,7 +10,7 @@ import {
   HiMiniSparkles,
   HiMiniShieldCheck,
 } from 'react-icons/hi2';
-import { SiMongodb } from 'react-icons/si';
+import { SiAnthropic, SiMongodb } from 'react-icons/si';
 import { achievements, certifications } from '../data/certificates';
 
 // ─── Section content ──────────────────────────────────────────────────────────
@@ -178,6 +178,7 @@ function AchievementCard({ item, index }) {
 }
 
 const ORG_ICON_MAP = {
+  anthropic: SiAnthropic,
   mongodb: SiMongodb,
 };
 
@@ -280,21 +281,37 @@ function CertificationCard({ item, index }) {
       {/* ── Credential link – rendered when credentialUrl is present ── */}
       {item.credentialUrl && (
         <div className="mt-auto pt-4 border-t border-border flex flex-wrap gap-3">
-          <motion.a
-            href={item.credentialUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View Certificate – ${item.title} – opens in new tab`}
-            whileHover={{ scale: 1.04, y: -1 }}
-            whileTap={{ scale: 0.97 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl
-                       bg-accent-blue text-white hover:bg-blue-700 shadow-sm shadow-blue-200
-                       font-body text-sm font-medium transition-all duration-200
-                       focus:outline-none focus:ring-2 focus:ring-accent-blue focus:ring-offset-2"
-          >
-            <HiExternalLink size={15} aria-hidden="true" />
-            View Certificate
-          </motion.a>
+          {item.credentialAvailable === false ? (
+            <span
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl
+                         border border-border text-text-secondary/50 bg-bg-secondary
+                         font-body text-sm font-medium cursor-not-allowed opacity-70"
+              aria-disabled="true"
+              role="button"
+              tabIndex={-1}
+              title={`Place certificate PDF at public${item.credentialUrl}`}
+            >
+              <HiExternalLink size={15} aria-hidden="true" />
+              View Certificate
+              <span className="font-body text-[10px] opacity-80">(PDF Pending)</span>
+            </span>
+          ) : (
+            <motion.a
+              href={item.credentialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View Certificate – ${item.title} – opens in new tab`}
+              whileHover={{ scale: 1.04, y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl
+                         bg-accent-blue text-white hover:bg-blue-700 shadow-sm shadow-blue-200
+                         font-body text-sm font-medium transition-all duration-200
+                         focus:outline-none focus:ring-2 focus:ring-accent-blue focus:ring-offset-2"
+            >
+              <HiExternalLink size={15} aria-hidden="true" />
+              View Certificate
+            </motion.a>
+          )}
         </div>
       )}
     </motion.article>

@@ -27,6 +27,27 @@ export const achievements = [
 
 export const certifications = [
   {
+    id: 'cert-7',
+    title: 'Claude 101',
+    subtitle: 'Artificial Intelligence / Generative AI',
+    organization: 'Anthropic – Claude Academy',
+    icon: 'anthropic',
+    type: 'Course Completion',
+    // TODO: Set completedDate to the actual completion date shown on your Claude 101 certificate.
+    completedDate: null,
+    credentialUrl: 'https://academy.claude.com/verify/7eaf107098ea756d762ae2802800a291',
+    description:
+      'Completed the Claude 101 course from Anthropic’s Claude Academy, covering Claude AI fundamentals, prompt engineering, AI workflows, Claude Projects, Claude Skills, and AI-powered Artifacts.',
+    skills: [
+      'Claude AI',
+      'Prompt Engineering',
+      'AI Workflows',
+      'Claude Projects',
+      'Claude Skills',
+      'AI-powered Artifacts',
+    ],
+  },
+  {
     id: 'cert-1',
     title: 'Introduction to Microsoft Excel',
     subtitle: null,
