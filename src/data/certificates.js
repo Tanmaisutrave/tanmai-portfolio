@@ -54,6 +54,7 @@ export const certifications = [
     organization: 'Microsoft | Simplilearn SkillUp',
     type: 'Professional Certification',
     completedDate: null,
+    credentialUrl: 'https://simpli-web.app.link/e/XG2IeW43j9b',
     description:
       'Successfully completed a professional course covering Microsoft Excel fundamentals including spreadsheet management, formulas, charts, reporting, and basic data analysis techniques.',
     skills: [
