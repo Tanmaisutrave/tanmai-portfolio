@@ -62,18 +62,65 @@ const sectionExpand = {
   },
 };
 
+// ─── Card visual themes (default preserves all existing cards verbatim) ────────
+const CARD_THEMES = {
+  default: {
+    topBar: null,
+    cardBorder: 'border-border',
+    hoverShadow: '0 20px 48px -12px rgba(37,99,235,0.12), 0 6px 20px -4px rgba(15,23,42,0.08)',
+    categoryBadge: 'bg-blue-50 border-blue-200 text-accent-blue',
+    typeBadge: 'bg-bg-secondary border-border text-text-secondary',
+    featuredBadge: 'bg-amber-50 border-amber-200 text-amber-700',
+    subtitle: 'text-accent-blue',
+    backgroundBox: 'bg-bg-secondary border border-border border-l-4 border-l-accent-blue rounded-xl px-4 py-3',
+    backgroundLabel: 'text-accent-blue',
+    backgroundBadge: 'bg-blue-50 border border-blue-200 text-accent-blue',
+    accordionContainer: 'border-border',
+    accordionHeader: 'bg-bg-secondary hover:bg-blue-50 focus:ring-accent-blue',
+    accordionTitle: 'text-text-secondary',
+    accordionChevron: 'text-text-secondary',
+    accordionDivider: 'border-border',
+    accordionIcon: 'text-accent-blue',
+    techBadge: 'bg-blue-50 border-blue-200 text-accent-blue hover:bg-blue-100',
+    buttonFooterDivider: 'border-border',
+    buttonPrimary: 'bg-accent-blue text-white hover:bg-blue-700 shadow-sm shadow-blue-200 focus:ring-accent-blue',
+    buttonSecondary: 'border-border text-text-secondary bg-background hover:border-accent-blue hover:text-accent-blue hover:bg-blue-50 focus:ring-accent-blue',
+    buttonOutline: 'border-2 border-accent-blue text-accent-blue bg-background hover:bg-blue-50 focus:ring-accent-blue',
+  },
+  wellora: {
+    topBar: 'h-1.5 w-full bg-gradient-to-r from-[#3A0F34] via-[#78346E] to-[#EAAA00]',
+    cardBorder: 'border-[#D5CBE6]',
+    hoverShadow: '0 20px 48px -12px rgba(58, 15, 52, 0.16), 0 6px 20px -4px rgba(234, 170, 0, 0.12)',
+    categoryBadge: 'bg-[#F5F2FA] border-[#D5CBE6] text-[#3A0F34]',
+    typeBadge: 'bg-[#EFEAF6] border-[#D5CBE6] text-[#491442]',
+    featuredBadge: 'bg-[#FFF9E6] border-[#FDE089] text-[#9D6900]',
+    subtitle: 'text-[#581D50]',
+    backgroundBox: 'bg-[#F5F2FA] border border-[#D5CBE6] border-l-4 border-l-[#EAAA00] rounded-xl px-4 py-3',
+    backgroundLabel: 'text-[#3A0F34]',
+    backgroundBadge: 'bg-[#FFF9E6] border border-[#FDE089] text-[#9D6900]',
+    accordionContainer: 'border-[#D5CBE6]',
+    accordionHeader: 'bg-[#F5F2FA] hover:bg-[#EDE0EB] focus:ring-[#581D50]',
+    accordionTitle: 'text-[#3A0F34]',
+    accordionChevron: 'text-[#581D50]',
+    accordionDivider: 'border-[#D5CBE6]',
+    accordionIcon: 'text-[#78346E]',
+    techBadge: 'bg-[#F5F2FA] border-[#D5CBE6] text-[#3A0F34] hover:bg-[#EDE0EB]',
+    buttonFooterDivider: 'border-[#D5CBE6]',
+    buttonPrimary: 'bg-[#3A0F34] text-white hover:bg-[#581D50] shadow-sm shadow-[#3A0F34]/20 focus:ring-[#3A0F34]',
+    buttonSecondary: 'border-[#D5CBE6] text-[#3A0F34] bg-background hover:border-[#3A0F34] hover:bg-[#F5F2FA] focus:ring-[#3A0F34]',
+    buttonOutline: 'border-2 border-[#3A0F34] text-[#3A0F34] bg-background hover:bg-[#F5F2FA] focus:ring-[#3A0F34]',
+  },
+};
+
 // ─── Tech badge ───────────────────────────────────────────────────────────────
-function TechBadge({ label }) {
+function TechBadge({ label, theme = CARD_THEMES.default }) {
   return (
     <motion.span
       variants={badgeItem}
       whileHover={{ scale: 1.08, y: -2 }}
       transition={{ type: 'spring', stiffness: 340, damping: 18 }}
-      className="inline-block px-3 py-1 rounded-full
-                 bg-blue-50 border border-blue-200 text-accent-blue
-                 font-body text-xs font-medium
-                 hover:bg-blue-100 transition-colors duration-200
-                 cursor-default select-none"
+      className={`inline-block px-3 py-1 rounded-full border font-body text-xs font-medium
+                 transition-colors duration-200 cursor-default select-none ${theme.techBadge}`}
     >
       {label}
     </motion.span>
@@ -82,25 +129,25 @@ function TechBadge({ label }) {
 
 // ─── Collapsible accordion section ───────────────────────────────────────────
 // Generic – works for Key Features, Database Design, Backend, Frontend, etc.
-function AccordionSection({ section, projectId }) {
+function AccordionSection({ section, projectId, theme = CARD_THEMES.default }) {
   const [open, setOpen] = useState(false);
   const panelId = `${projectId}-${section.id}`;
 
   return (
-    <div className="border border-border rounded-xl overflow-hidden">
+    <div className={`border ${theme.accordionContainer} rounded-xl overflow-hidden`}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={panelId}
-        className="w-full flex items-center justify-between px-4 py-3
-                   bg-bg-secondary hover:bg-blue-50 transition-colors duration-200
-                   focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent-blue"
+        className={`w-full flex items-center justify-between px-4 py-3
+                   transition-colors duration-200
+                   focus:outline-none focus:ring-2 focus:ring-inset ${theme.accordionHeader}`}
       >
-        <span className="font-body text-xs font-semibold text-text-secondary uppercase tracking-wider">
+        <span className={`font-body text-xs font-semibold uppercase tracking-wider ${theme.accordionTitle}`}>
           {section.label}
         </span>
-        <span className="text-text-secondary flex-shrink-0" aria-hidden="true">
+        <span className={`flex-shrink-0 ${theme.accordionChevron}`} aria-hidden="true">
           {open ? <HiChevronUp size={16} /> : <HiChevronDown size={16} />}
         </span>
       </button>
@@ -116,12 +163,12 @@ function AccordionSection({ section, projectId }) {
             exit="exit"
             className="overflow-hidden"
           >
-            <ul className="px-4 py-3 space-y-2 border-t border-border" role="list">
+            <ul className={`px-4 py-3 space-y-2 border-t ${theme.accordionDivider}`} role="list">
               {section.items.map((item, i) => (
                 <li key={i} className="flex items-start gap-2.5">
                   <HiCheckCircle
                     size={14}
-                    className="text-accent-blue flex-shrink-0 mt-0.5"
+                    className={`${theme.accordionIcon} flex-shrink-0 mt-0.5`}
                     aria-hidden="true"
                   />
                   <span className="font-body text-xs text-text-secondary leading-relaxed">
@@ -149,23 +196,18 @@ const BUTTON_ICON_MAP = {
 };
 
 // ─── Project action button ────────────────────────────────────────────────────
-function ProjectButton({ href, label, icon, variant }) {
+function ProjectButton({ href, label, icon, variant, projectTitle, theme = CARD_THEMES.default }) {
   const Icon = BUTTON_ICON_MAP[icon] || HiExternalLink;
 
   const base = `inline-flex items-center gap-2 px-4 py-2 rounded-xl
                 font-body text-sm font-medium transition-all duration-200
-                focus:outline-none focus:ring-2 focus:ring-accent-blue focus:ring-offset-2`;
+                focus:outline-none focus:ring-2 focus:ring-offset-2`;
 
-  const primary   = 'bg-accent-blue text-white hover:bg-blue-700 shadow-sm shadow-blue-200';
-  const secondary = `border border-border text-text-secondary bg-background
-                     hover:border-accent-blue hover:text-accent-blue hover:bg-blue-50`;
-  const outline   = `border-2 border-accent-blue text-accent-blue bg-background
-                     hover:bg-blue-50 transition-all duration-200`;
-  const disabled  = 'border border-border text-text-secondary/40 bg-bg-secondary cursor-not-allowed opacity-60';
+  const disabled = 'border border-border text-text-secondary/40 bg-bg-secondary cursor-not-allowed opacity-60';
 
-  const variantClass = variant === 'primary' ? primary
-                     : variant === 'outline'  ? outline
-                     : secondary;
+  const variantClass = variant === 'primary' ? theme.buttonPrimary
+                     : variant === 'outline'  ? theme.buttonOutline
+                     : `border ${theme.buttonSecondary}`;
 
   if (!href) {
     return (
@@ -188,7 +230,7 @@ function ProjectButton({ href, label, icon, variant }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${label} – opens in new tab`}
+      aria-label={`${label}${projectTitle ? ` – ${projectTitle}` : ''} – opens in new tab`}
       whileHover={{ scale: 1.04, y: -1 }}
       whileTap={{ scale: 0.97 }}
       className={`${base} ${variantClass}`}
@@ -201,6 +243,8 @@ function ProjectButton({ href, label, icon, variant }) {
 
 // ─── Single project card ──────────────────────────────────────────────────────
 function ProjectCard({ project, index, categoryLabel }) {
+  const theme = CARD_THEMES[project.brandTheme] || CARD_THEMES.default;
+
   return (
     <motion.article
       custom={index}
@@ -210,28 +254,28 @@ function ProjectCard({ project, index, categoryLabel }) {
       viewport={{ once: true, amount: 0.08 }}
       whileHover={{
         y: -6,
-        boxShadow: '0 20px 48px -12px rgba(37,99,235,0.12), 0 6px 20px -4px rgba(15,23,42,0.08)',
+        boxShadow: theme.hoverShadow,
       }}
       transition={{ type: 'spring', stiffness: 240, damping: 22 }}
-      className="bg-card border border-border rounded-[20px] overflow-hidden shadow-sm flex flex-col"
+      className={`bg-card border ${theme.cardBorder} rounded-[20px] overflow-hidden shadow-sm flex flex-col`}
       aria-label={project.title}
     >
+      {theme.topBar && <div className={theme.topBar} aria-hidden="true" />}
+
       <div className="flex flex-col flex-1 p-6 gap-4">
 
         {/* ── Badge row: category + type + featured ── */}
         <div className="flex flex-wrap gap-2">
           {/* Category */}
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full
-                           bg-blue-50 border border-blue-200
-                           font-body text-[11px] font-semibold text-accent-blue">
+          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border
+                           font-body text-[11px] font-semibold ${theme.categoryBadge}`}>
             <HiMiniSquares2X2 size={11} aria-hidden="true" />
             {categoryLabel}
           </span>
 
           {/* Type */}
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full
-                           bg-bg-secondary border border-border
-                           font-body text-[11px] font-medium text-text-secondary">
+          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border
+                           font-body text-[11px] font-medium ${theme.typeBadge}`}>
             {project.type}
           </span>
 
@@ -249,9 +293,8 @@ function ProjectCard({ project, index, categoryLabel }) {
 
           {/* Featured badge – only shown when project.featured is true */}
           {project.featured && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full
-                             bg-amber-50 border border-amber-200
-                             font-body text-[11px] font-semibold text-amber-700">
+            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border
+                             font-body text-[11px] font-semibold ${theme.featuredBadge}`}>
               <HiMiniSparkles size={11} aria-hidden="true" />
               {project.featuredLabel || 'Featured Project'}
             </span>
@@ -265,7 +308,7 @@ function ProjectCard({ project, index, categoryLabel }) {
 
         {/* ── Subtitle – only rendered when present ── */}
         {project.subtitle && (
-          <p className="font-body text-sm font-semibold text-accent-blue -mt-1">
+          <p className={`font-body text-sm font-semibold -mt-1 ${theme.subtitle}`}>
             {project.subtitle}
           </p>
         )}
@@ -275,6 +318,25 @@ function ProjectCard({ project, index, categoryLabel }) {
           {project.description}
         </p>
 
+        {/* ── Project Background callout – only rendered when present ── */}
+        {project.background && (
+          <div className={theme.backgroundBox}>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span className={`font-body text-[11px] font-bold uppercase tracking-wider ${theme.backgroundLabel}`}>
+                {project.background.label}
+              </span>
+              {project.background.badge && (
+                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full font-body text-[10px] font-semibold ${theme.backgroundBadge}`}>
+                  {project.background.badge}
+                </span>
+              )}
+            </div>
+            <p className="font-body text-xs leading-relaxed text-text-secondary">
+              {project.background.text}
+            </p>
+          </div>
+        )}
+
         {/* ── Accordion sections (Key Features, Database Design, etc.) ── */}
         {project.sections?.length > 0 && (
           <div className="flex flex-col gap-2">
@@ -283,6 +345,7 @@ function ProjectCard({ project, index, categoryLabel }) {
                 key={section.id}
                 section={section}
                 projectId={project.id}
+                theme={theme}
               />
             ))}
           </div>
@@ -297,13 +360,13 @@ function ProjectCard({ project, index, categoryLabel }) {
           className="flex flex-wrap gap-2"
         >
           {project.techStack.map((tech) => (
-            <TechBadge key={tech} label={tech} />
+            <TechBadge key={tech} label={tech} theme={theme} />
           ))}
         </motion.div>
 
         {/* ── Buttons – driven entirely by the project's buttons array ── */}
         {project.buttons?.length > 0 && (
-          <div className="mt-auto pt-4 border-t border-border flex flex-wrap gap-3">
+          <div className={`mt-auto pt-4 border-t ${theme.buttonFooterDivider} flex flex-wrap gap-3`}>
             {project.buttons.map((btn) => (
               <ProjectButton
                 key={btn.id}
@@ -311,6 +374,8 @@ function ProjectCard({ project, index, categoryLabel }) {
                 label={btn.label}
                 icon={btn.icon}
                 variant={btn.variant}
+                projectTitle={project.title}
+                theme={theme}
               />
             ))}
           </div>
