@@ -194,7 +194,7 @@ const projects = [
           {
             id: 'live',
             label: 'Live Demo',
-            href: '',
+            href: 'https://relay-uc.vercel.app/',
             variant: 'secondary',
             icon: 'external',
           },
