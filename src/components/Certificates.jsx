@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import {
   HiAcademicCap,
   HiBadgeCheck,
+  HiExternalLink,
   HiLightningBolt,
 } from 'react-icons/hi';
 import {
@@ -9,6 +10,7 @@ import {
   HiMiniSparkles,
   HiMiniShieldCheck,
 } from 'react-icons/hi2';
+import { SiMongodb } from 'react-icons/si';
 import { achievements, certifications } from '../data/certificates';
 
 // ─── Section content ──────────────────────────────────────────────────────────
@@ -175,8 +177,14 @@ function AchievementCard({ item, index }) {
   );
 }
 
+const ORG_ICON_MAP = {
+  mongodb: SiMongodb,
+};
+
 // ─── Certification Card ───────────────────────────────────────────────────────
 function CertificationCard({ item, index }) {
+  const OrgIcon = ORG_ICON_MAP[item.icon] || HiAcademicCap;
+
   return (
     <motion.article
       custom={index}
@@ -200,7 +208,7 @@ function CertificationCard({ item, index }) {
                      flex items-center justify-center flex-shrink-0"
           aria-hidden="true"
         >
-          <HiAcademicCap size={22} className="text-accent-blue" />
+          <OrgIcon size={22} className="text-accent-blue" />
         </div>
 
         {/* Title block */}
@@ -252,7 +260,7 @@ function CertificationCard({ item, index }) {
       </p>
 
       {/* ── Skills ── */}
-      <div className="mt-auto">
+      <div className={item.credentialUrl ? '' : 'mt-auto'}>
         <p className="font-body text-[10px] font-semibold text-text-secondary uppercase tracking-wider mb-2">
           Skills
         </p>
@@ -268,6 +276,27 @@ function CertificationCard({ item, index }) {
           ))}
         </motion.div>
       </div>
+
+      {/* ── Credential link – rendered when credentialUrl is present ── */}
+      {item.credentialUrl && (
+        <div className="mt-auto pt-4 border-t border-border flex flex-wrap gap-3">
+          <motion.a
+            href={item.credentialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View Certificate – ${item.title} – opens in new tab`}
+            whileHover={{ scale: 1.04, y: -1 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl
+                       bg-accent-blue text-white hover:bg-blue-700 shadow-sm shadow-blue-200
+                       font-body text-sm font-medium transition-all duration-200
+                       focus:outline-none focus:ring-2 focus:ring-accent-blue focus:ring-offset-2"
+          >
+            <HiExternalLink size={15} aria-hidden="true" />
+            View Certificate
+          </motion.a>
+        </div>
+      )}
     </motion.article>
   );
 }

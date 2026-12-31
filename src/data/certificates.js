@@ -93,6 +93,24 @@ export const certifications = [
       'Artificial Intelligence',
     ],
   },
+  {
+    id: 'cert-5',
+    title: 'MongoDB Overview: Core Concepts and Architecture',
+    subtitle: null,
+    organization: 'MongoDB',
+    icon: 'mongodb',
+    type: 'Professional Certification',
+    completedDate: 'December 2026',
+    credentialUrl: 'https://www.credly.com/badges/27ff185e-faa0-4704-af98-885b59283acb',
+    description:
+      'Earned the MongoDB Overview: Core Concepts and Architecture credential from MongoDB, covering core document database concepts, data modeling, and MongoDB architecture.',
+    skills: [
+      'MongoDB',
+      'NoSQL',
+      'Document Database',
+      'Database Architecture',
+    ],
+  },
 ];
 
 // Default export keeps backward compatibility if anything imports the file directly
