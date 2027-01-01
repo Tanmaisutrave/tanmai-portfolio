@@ -88,8 +88,8 @@ function TypeBadge({ label, variant = 'default' }) {
   );
 }
 
-// ─── Certificate Lightbox Modal ───────────────────────────────────────────────
-function AchievementCertificateModal({ item, onClose }) {
+// ─── Shared Certificate Lightbox Modal & Preview ──────────────────────────────
+function CertificateLightboxModal({ item, badgeLabel = 'Verified Certificate', onClose }) {
   const handleKey = useCallback((e) => {
     if (e.key === 'Escape') onClose();
   }, [onClose]);
@@ -105,7 +105,7 @@ function AchievementCertificateModal({ item, onClose }) {
 
   return (
     <motion.div
-      key="ach-backdrop"
+      key="cert-backdrop"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: 0.22 } }}
       exit={{ opacity: 0, transition: { duration: 0.2 } }}
@@ -116,7 +116,7 @@ function AchievementCertificateModal({ item, onClose }) {
       aria-label={`${item.title} certificate preview`}
     >
       <motion.div
-        key="ach-panel"
+        key="cert-panel"
         initial={{ opacity: 0, scale: 0.93, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } }}
         exit={{ opacity: 0, scale: 0.95, y: 8, transition: { duration: 0.2 } }}
@@ -146,8 +146,8 @@ function AchievementCertificateModal({ item, onClose }) {
 
         <div className="flex items-center justify-between mt-4 gap-4 flex-wrap">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center flex-shrink-0">
-              <HiMiniTrophy size={16} className="text-amber-600" aria-hidden="true" />
+            <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center flex-shrink-0">
+              <HiMiniShieldCheck size={16} className="text-accent-blue" aria-hidden="true" />
             </div>
             <div>
               <p className="font-heading font-semibold text-sm text-text-primary leading-tight">
@@ -162,11 +162,57 @@ function AchievementCertificateModal({ item, onClose }) {
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold
                            bg-emerald-50 text-emerald-700 border border-emerald-200 font-body">
             <HiBadgeCheck size={12} aria-hidden="true" />
-            Verified Achievement
+            {badgeLabel}
           </span>
         </div>
       </motion.div>
     </motion.div>
+  );
+}
+
+function CertificateImagePreview({ item, buttonIcon: ButtonIcon = HiBadgeCheck, onOpen }) {
+  return (
+    <div className="mt-auto pt-4 border-t border-border flex flex-col gap-3">
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={`Preview ${item.title} certificate`}
+        className="relative group block w-full rounded-xl overflow-hidden border border-border
+                   bg-bg-secondary cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent-blue"
+      >
+        <img
+          src={item.certificateImage}
+          alt={`${item.title} certificate`}
+          className="w-full h-auto max-h-60 object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+          loading="lazy"
+          draggable={false}
+        />
+        <div className="absolute inset-0 bg-text-primary/0 group-hover:bg-text-primary/10
+                        transition-colors duration-300 flex items-center justify-center">
+          <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300
+                          w-10 h-10 rounded-full bg-white/90 shadow-md flex items-center justify-center">
+            <HiZoomIn size={18} className="text-text-primary" aria-hidden="true" />
+          </div>
+        </div>
+      </button>
+
+      <div>
+        <motion.button
+          type="button"
+          onClick={onOpen}
+          whileHover={{ scale: 1.04, y: -1 }}
+          whileTap={{ scale: 0.97 }}
+          aria-label={`View Certificate – ${item.title}`}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl
+                     bg-accent-blue text-white hover:bg-blue-700 shadow-sm shadow-blue-200
+                     font-body text-sm font-medium transition-all duration-200
+                     focus:outline-none focus:ring-2 focus:ring-accent-blue focus:ring-offset-2"
+        >
+          <ButtonIcon size={15} aria-hidden="true" />
+          View Certificate
+        </motion.button>
+      </div>
+    </div>
   );
 }
 
@@ -178,8 +224,9 @@ function AchievementCard({ item, index }) {
     <>
       <AnimatePresence>
         {item.certificateImage && modalOpen && (
-          <AchievementCertificateModal
+          <CertificateLightboxModal
             item={item}
+            badgeLabel="Verified Achievement"
             onClose={() => setModalOpen(false)}
           />
         )}
@@ -278,47 +325,11 @@ function AchievementCard({ item, index }) {
 
         {/* ── Certificate preview & modal trigger ── */}
         {item.certificateImage && (
-          <div className="mt-auto pt-4 border-t border-border flex flex-col gap-3">
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              aria-label={`Preview ${item.title} certificate`}
-              className="relative group block w-full rounded-xl overflow-hidden border border-border
-                         bg-bg-secondary cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent-blue"
-            >
-              <img
-                src={item.certificateImage}
-                alt={`${item.title} certificate`}
-                className="w-full h-auto max-h-60 object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                loading="lazy"
-                draggable={false}
-              />
-              <div className="absolute inset-0 bg-text-primary/0 group-hover:bg-text-primary/10
-                              transition-colors duration-300 flex items-center justify-center">
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300
-                                w-10 h-10 rounded-full bg-white/90 shadow-md flex items-center justify-center">
-                  <HiZoomIn size={18} className="text-text-primary" aria-hidden="true" />
-                </div>
-              </div>
-            </button>
-
-            <div>
-              <motion.button
-                type="button"
-                onClick={() => setModalOpen(true)}
-                whileHover={{ scale: 1.04, y: -1 }}
-                whileTap={{ scale: 0.97 }}
-                aria-label={`View Certificate – ${item.title}`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl
-                           bg-accent-blue text-white hover:bg-blue-700 shadow-sm shadow-blue-200
-                           font-body text-sm font-medium transition-all duration-200
-                           focus:outline-none focus:ring-2 focus:ring-accent-blue focus:ring-offset-2"
-              >
-                <HiMiniTrophy size={15} aria-hidden="true" />
-                View Certificate
-              </motion.button>
-            </div>
-          </div>
+          <CertificateImagePreview
+            item={item}
+            buttonIcon={HiMiniTrophy}
+            onOpen={() => setModalOpen(true)}
+          />
         )}
       </motion.article>
     </>
@@ -328,141 +339,165 @@ function AchievementCard({ item, index }) {
 const ORG_ICON_MAP = {
   anthropic: SiAnthropic,
   mongodb: SiMongodb,
+  servicenow: HiLightningBolt,
 };
 
 // ─── Certification Card ───────────────────────────────────────────────────────
 function CertificationCard({ item, index }) {
+  const [modalOpen, setModalOpen] = useState(false);
   const OrgIcon = ORG_ICON_MAP[item.icon] || HiAcademicCap;
+  const hasFooter = Boolean(item.credentialUrl || item.certificateImage);
 
   return (
-    <motion.article
-      custom={index}
-      variants={cardVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
-      whileHover={{
-        y: -6,
-        boxShadow: '0 20px 48px -12px rgba(37,99,235,0.10), 0 6px 20px -4px rgba(15,23,42,0.08)',
-      }}
-      transition={{ type: 'spring', stiffness: 240, damping: 22 }}
-      className="bg-card border border-border rounded-[20px] p-6 shadow-sm flex flex-col gap-4"
-      aria-label={item.title}
-    >
-      {/* ── Header ── */}
-      <div className="flex items-start gap-4">
-        {/* Icon */}
-        <div
-          className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100
-                     flex items-center justify-center flex-shrink-0"
-          aria-hidden="true"
-        >
-          <OrgIcon size={22} className="text-accent-blue" />
+    <>
+      <AnimatePresence>
+        {item.certificateImage && modalOpen && (
+          <CertificateLightboxModal
+            item={item}
+            badgeLabel="Verified Certificate"
+            onClose={() => setModalOpen(false)}
+          />
+        )}
+      </AnimatePresence>
+
+      <motion.article
+        custom={index}
+        variants={cardVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.1 }}
+        whileHover={{
+          y: -6,
+          boxShadow: '0 20px 48px -12px rgba(37,99,235,0.10), 0 6px 20px -4px rgba(15,23,42,0.08)',
+        }}
+        transition={{ type: 'spring', stiffness: 240, damping: 22 }}
+        className="bg-card border border-border rounded-[20px] p-6 shadow-sm flex flex-col gap-4"
+        aria-label={item.title}
+      >
+        {/* ── Header ── */}
+        <div className="flex items-start gap-4">
+          {/* Icon */}
+          <div
+            className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100
+                       flex items-center justify-center flex-shrink-0"
+            aria-hidden="true"
+          >
+            <OrgIcon size={22} className="text-accent-blue" />
+          </div>
+
+          {/* Title block */}
+          <div className="flex-1 min-w-0">
+            <h3 className="font-heading font-bold text-base text-text-primary leading-snug">
+              {item.title}
+            </h3>
+            {item.subtitle && (
+              <p className="font-body text-xs font-semibold text-accent-blue mt-0.5">
+                {item.subtitle}
+              </p>
+            )}
+            <p className="font-body text-sm font-medium text-text-secondary mt-0.5">
+              {item.organization}
+            </p>
+            {item.completedDate && (
+              <p className="font-body text-xs text-text-secondary mt-0.5">
+                {item.completedDate}
+              </p>
+            )}
+          </div>
         </div>
 
-        {/* Title block */}
-        <div className="flex-1 min-w-0">
-          <h3 className="font-heading font-bold text-base text-text-primary leading-snug">
-            {item.title}
-          </h3>
-          {item.subtitle && (
-            <p className="font-body text-xs font-semibold text-accent-blue mt-0.5">
-              {item.subtitle}
-            </p>
-          )}
-          <p className="font-body text-sm font-medium text-text-secondary mt-0.5">
-            {item.organization}
-          </p>
-          {item.completedDate && (
-            <p className="font-body text-xs text-text-secondary mt-0.5">
-              {item.completedDate}
-            </p>
-          )}
+        {/* ── Badges row ── */}
+        <div className="flex flex-wrap gap-2">
+          <TypeBadge label={item.type} />
+          {/* Completed badge */}
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full
+                           bg-emerald-50 border border-emerald-200
+                           text-[11px] font-semibold font-body text-emerald-700">
+            <HiBadgeCheck size={10} aria-hidden="true" />
+            Completed
+          </span>
+          {/* Verified badge */}
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full
+                           bg-slate-50 border border-slate-200
+                           text-[11px] font-semibold font-body text-slate-600">
+            <HiMiniShieldCheck size={10} aria-hidden="true" />
+            Verified
+          </span>
         </div>
-      </div>
 
-      {/* ── Badges row ── */}
-      <div className="flex flex-wrap gap-2">
-        <TypeBadge label={item.type} />
-        {/* Completed badge */}
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full
-                         bg-emerald-50 border border-emerald-200
-                         text-[11px] font-semibold font-body text-emerald-700">
-          <HiBadgeCheck size={10} aria-hidden="true" />
-          Completed
-        </span>
-        {/* Verified badge */}
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full
-                         bg-slate-50 border border-slate-200
-                         text-[11px] font-semibold font-body text-slate-600">
-          <HiMiniShieldCheck size={10} aria-hidden="true" />
-          Verified
-        </span>
-      </div>
+        {/* ── Divider ── */}
+        <div className="w-full h-px bg-border" aria-hidden="true" />
 
-      {/* ── Divider ── */}
-      <div className="w-full h-px bg-border" aria-hidden="true" />
-
-      {/* ── Description ── */}
-      <p className="font-body text-sm leading-relaxed text-text-secondary">
-        {item.description}
-      </p>
-
-      {/* ── Skills ── */}
-      <div className={item.credentialUrl ? '' : 'mt-auto'}>
-        <p className="font-body text-[10px] font-semibold text-text-secondary uppercase tracking-wider mb-2">
-          Skills
+        {/* ── Description ── */}
+        <p className="font-body text-sm leading-relaxed text-text-secondary">
+          {item.description}
         </p>
-        <motion.div
-          variants={badgeStagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="flex flex-wrap gap-2"
-        >
-          {item.skills.map((s) => (
-            <SkillBadge key={s} label={s} />
-          ))}
-        </motion.div>
-      </div>
 
-      {/* ── Credential link – rendered when credentialUrl is present ── */}
-      {item.credentialUrl && (
-        <div className="mt-auto pt-4 border-t border-border flex flex-wrap gap-3">
-          {item.credentialAvailable === false ? (
-            <span
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl
-                         border border-border text-text-secondary/50 bg-bg-secondary
-                         font-body text-sm font-medium cursor-not-allowed opacity-70"
-              aria-disabled="true"
-              role="button"
-              tabIndex={-1}
-              title={`Place certificate PDF at public${item.credentialUrl}`}
-            >
-              <HiExternalLink size={15} aria-hidden="true" />
-              View Certificate
-              <span className="font-body text-[10px] opacity-80">(PDF Pending)</span>
-            </span>
-          ) : (
-            <motion.a
-              href={item.credentialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`View Certificate – ${item.title} – opens in new tab`}
-              whileHover={{ scale: 1.04, y: -1 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl
-                         bg-accent-blue text-white hover:bg-blue-700 shadow-sm shadow-blue-200
-                         font-body text-sm font-medium transition-all duration-200
-                         focus:outline-none focus:ring-2 focus:ring-accent-blue focus:ring-offset-2"
-            >
-              <HiExternalLink size={15} aria-hidden="true" />
-              View Certificate
-            </motion.a>
-          )}
+        {/* ── Skills ── */}
+        <div className={hasFooter ? '' : 'mt-auto'}>
+          <p className="font-body text-[10px] font-semibold text-text-secondary uppercase tracking-wider mb-2">
+            Skills
+          </p>
+          <motion.div
+            variants={badgeStagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="flex flex-wrap gap-2"
+          >
+            {item.skills.map((s) => (
+              <SkillBadge key={s} label={s} />
+            ))}
+          </motion.div>
         </div>
-      )}
-    </motion.article>
+
+        {/* ── Certificate preview modal (when certificateImage is present) ── */}
+        {item.certificateImage && (
+          <CertificateImagePreview
+            item={item}
+            buttonIcon={HiBadgeCheck}
+            onOpen={() => setModalOpen(true)}
+          />
+        )}
+
+        {/* ── Credential link – rendered when credentialUrl is present ── */}
+        {item.credentialUrl && (
+          <div className="mt-auto pt-4 border-t border-border flex flex-wrap gap-3">
+            {item.credentialAvailable === false ? (
+              <span
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl
+                           border border-border text-text-secondary/50 bg-bg-secondary
+                           font-body text-sm font-medium cursor-not-allowed opacity-70"
+                aria-disabled="true"
+                role="button"
+                tabIndex={-1}
+                title={`Place certificate PDF at public${item.credentialUrl}`}
+              >
+                <HiExternalLink size={15} aria-hidden="true" />
+                View Certificate
+                <span className="font-body text-[10px] opacity-80">(PDF Pending)</span>
+              </span>
+            ) : (
+              <motion.a
+                href={item.credentialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View Certificate – ${item.title} – opens in new tab`}
+                whileHover={{ scale: 1.04, y: -1 }}
+                whileTap={{ scale: 0.97 }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl
+                           bg-accent-blue text-white hover:bg-blue-700 shadow-sm shadow-blue-200
+                           font-body text-sm font-medium transition-all duration-200
+                           focus:outline-none focus:ring-2 focus:ring-accent-blue focus:ring-offset-2"
+              >
+                <HiExternalLink size={15} aria-hidden="true" />
+                View Certificate
+              </motion.a>
+            )}
+          </div>
+        )}
+      </motion.article>
+    </>
   );
 }
 

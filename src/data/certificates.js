@@ -155,6 +155,25 @@ export const certifications = [
       'Database Management',
     ],
   },
+  {
+    id: 'cert-8',
+    title: 'ServiceNow Co-Innovation Day – Certificate of Participation',
+    subtitle: 'Team 123 · WELLORA',
+    organization: 'ServiceNow (EIC Engagement Team)',
+    icon: 'servicenow',
+    type: 'Hackathon Participation',
+    completedDate: '15 December 2026',
+    certificateImage: '/servicenow-co-innovation-day.jpg',
+    description:
+      'Awarded a Certificate of Participation as part of Team 123 for taking part in ServiceNow Co-Innovation Day on 15 December 2026, recognized for creativity, teamwork, and fresh ideas while developing WELLORA, a full-stack student wellbeing and counselling platform.',
+    skills: [
+      'Team Collaboration',
+      'Hackathon Prototyping',
+      'Full Stack Development',
+      'React & FastAPI',
+      'Problem Solving',
+    ],
+  },
 ];
 
 // Default export keeps backward compatibility if anything imports the file directly
