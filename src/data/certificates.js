@@ -10,6 +10,8 @@ export const achievements = [
     title: 'Winner – Data Analytics Workshop Carnival 2.0',
     organization: 'Centre for Innovation & Entrepreneurship (CIE)',
     organizationSub: 'MLR Institute of Technology',
+    completedDate: 'April 10–11, 2026',
+    certificateImage: '/workshop-carnival-2.0.jpg',
     type: 'Achievement',
     status: 'Winner',
     description:
