@@ -229,8 +229,8 @@ const projects = [
           'MongoDB', 'JWT', 'Socket.io', 'Axios', 'bcrypt', 'REST API', 'GitHub',
         ],
         buttons: [
-          { id: 'live',   label: 'Live Demo', href: 'https://campusbidx.vercel.app/',                       variant: 'primary',   icon: 'external' },
-          { id: 'github', label: 'GitHub',    href: 'https://github.com/Tanmaisutrave/campusbidx',          variant: 'secondary', icon: 'github'   },
+          { id: 'live', label: 'Live Demo', href: 'https://campusbidx.vercel.app/', variant: 'primary', icon: 'external' },
+          { id: 'github', label: 'GitHub', href: 'https://github.com/Tanmaisutrave/campusbidx', variant: 'secondary', icon: 'github' },
         ],
       },
       {
@@ -308,8 +308,8 @@ const projects = [
           'MySQL', 'JWT', 'Chart.js', 'REST API', 'bcrypt',
         ],
         buttons: [
-          { id: 'live',   label: 'Live Demo', href: '', variant: 'primary',   icon: 'external' }, // add URL when deployed
-          { id: 'github', label: 'GitHub',    href: '', variant: 'secondary', icon: 'github'   }, // add URL when available
+          { id: 'live', label: 'Live Demo', href: '', variant: 'primary', icon: 'external' }, // add URL when deployed
+          { id: 'github', label: 'GitHub', href: '', variant: 'secondary', icon: 'github' }, // add URL when available
         ],
       },
     ],
@@ -589,9 +589,9 @@ const projects = [
           'HTML', 'CSS', 'JavaScript', 'Data Analysis', 'Dashboard', 'Visualization',
         ],
         buttons: [
-          { id: 'dashboard',    label: 'View Dashboard',    href: 'https://nyc-taxi-anaylsis.vercel.app',                                       variant: 'primary',   icon: 'dashboard'    },
-          { id: 'presentation', label: 'View Presentation', href: 'https://docs.google.com/presentation/d/1rQBhqPy8bOmYjVJkFq6NkXqRYCVlKkFr',  variant: 'outline',   icon: 'presentation' },
-          { id: 'github',       label: 'GitHub',            href: 'https://github.com/Tanmaisutrave/nyc-taxi-behavior-analysis',                 variant: 'secondary', icon: 'github'       },
+          { id: 'dashboard', label: 'View Dashboard', href: 'https://nyc-taxi-anaylsis.vercel.app', variant: 'primary', icon: 'dashboard' },
+          { id: 'presentation', label: 'View Presentation', href: 'https://docs.google.com/presentation/d/1rQBhqPy8bOmYjVJkFq6NkXqRYCVlKkFr', variant: 'outline', icon: 'presentation' },
+          { id: 'github', label: 'GitHub', href: 'https://github.com/Tanmaisutrave/nyc-taxi-behavior-analysis', variant: 'secondary', icon: 'github' },
         ],
       },
       {
@@ -662,9 +662,9 @@ const projects = [
           'Data Analytics', 'Data Storytelling', 'Dashboard Development',
         ],
         buttons: [
-          { id: 'analytics',     label: 'Analytics Dashboard',   href: 'https://covid19-analytics-dashboard.onrender.com/', variant: 'primary',   icon: 'dashboard' },
-          { id: 'storytelling',  label: 'Storytelling Website',  href: 'https://covid19-data-storytelling.vercel.app/',     variant: 'secondary', icon: 'globe'     },
-          { id: 'github',        label: 'GitHub',                href: 'https://github.com/Tanmaisutrave/covid19-data-storytelling', variant: 'outline', icon: 'github' },
+          { id: 'analytics', label: 'Analytics Dashboard', href: 'https://covid19-analytics-dashboard.onrender.com/', variant: 'primary', icon: 'dashboard' },
+          { id: 'storytelling', label: 'Storytelling Website', href: 'https://covid19-data-storytelling.vercel.app/', variant: 'secondary', icon: 'globe' },
+          { id: 'github', label: 'GitHub', href: 'https://github.com/Tanmaisutrave/covid19-data-storytelling', variant: 'outline', icon: 'github' },
         ],
       },
       {
@@ -724,8 +724,8 @@ const projects = [
           'KPI Development', 'Interactive Reporting', 'Data Visualization',
         ],
         buttons: [
-          { id: 'github',    label: 'GitHub',              href: 'https://github.com/Tanmaisutrave/Zomato-Sales-Analysis-Dashboard', variant: 'primary',   icon: 'github'    },
-          { id: 'live',      label: 'Live Dashboard',      href: '',                                                                  variant: 'secondary', icon: 'dashboard' },
+          { id: 'github', label: 'GitHub', href: 'https://github.com/Tanmaisutrave/Zomato-Sales-Analysis-Dashboard', variant: 'primary', icon: 'github' },
+          { id: 'live', label: 'Live Dashboard', href: '', variant: 'secondary', icon: 'dashboard' },
         ],
       },
     ],
@@ -989,8 +989,8 @@ const projects = [
           'Feature Engineering', 'Data Analytics', 'GitHub',
         ],
         buttons: [
-          { id: 'live',   label: 'Live Demo', href: 'https://indiaruns-ai-challenge-zfhv3zgvlcxqhfwxog3pzb.streamlit.app/', variant: 'primary',   icon: 'external' },
-          { id: 'github', label: 'GitHub',    href: 'https://github.com/Tanmaisutrave/IndiaRuns-AI-Challenge',               variant: 'secondary', icon: 'github'   },
+          { id: 'live', label: 'Live Demo', href: 'https://indiaruns-ai-challenge-zfhv3zgvlcxqhfwxog3pzb.streamlit.app/', variant: 'primary', icon: 'external' },
+          { id: 'github', label: 'GitHub', href: 'https://github.com/Tanmaisutrave/IndiaRuns-AI-Challenge', variant: 'secondary', icon: 'github' },
         ],
       },
     ],
@@ -1068,8 +1068,8 @@ const projects = [
           'Open Data', 'Kaggle', 'GitHub',
         ],
         buttons: [
-          { id: 'kaggle', label: 'View Kaggle Dataset', href: 'https://www.kaggle.com/datasets/tanmaysutrave/us-healthcare-providers-dataset-2026', variant: 'primary',   icon: 'kaggle' },
-          { id: 'github', label: 'GitHub',              href: 'https://github.com/Tanmaisutrave/US-Healthcare-Providers-Dataset-2026',              variant: 'secondary', icon: 'github' },
+          { id: 'kaggle', label: 'View Kaggle Dataset', href: 'https://www.kaggle.com/datasets/tanmaysutrave/us-healthcare-providers-dataset-2026', variant: 'primary', icon: 'kaggle' },
+          { id: 'github', label: 'GitHub', href: 'https://github.com/Tanmaisutrave/US-Healthcare-Providers-Dataset-2026', variant: 'secondary', icon: 'github' },
         ],
       },
       {
@@ -1137,8 +1137,8 @@ const projects = [
           'EDA', 'Open Data', 'GitHub', 'Kaggle',
         ],
         buttons: [
-          { id: 'kaggle', label: 'View Kaggle Dataset', href: 'https://www.kaggle.com/datasets/tanmaysutrave/bhagavad-gita-complete-dataset-700-verses', variant: 'primary',   icon: 'kaggle' },
-          { id: 'github', label: 'GitHub',              href: 'https://github.com/Tanmaisutrave/BhagavadGita-Dataset',                                    variant: 'secondary', icon: 'github' },
+          { id: 'kaggle', label: 'View Kaggle Dataset', href: 'https://www.kaggle.com/datasets/tanmaysutrave/bhagavad-gita-complete-dataset-700-verses', variant: 'primary', icon: 'kaggle' },
+          { id: 'github', label: 'GitHub', href: 'https://github.com/Tanmaisutrave/BhagavadGita-Dataset', variant: 'secondary', icon: 'github' },
         ],
       },
     ],
